@@ -23,8 +23,11 @@ class Category:
         return "".join(f"{prod}\n" for prod in self.__products)
 
     def add_product(self, new_product: "Product") -> None:
-        self.__products.append(new_product)
-        Category.product_count += 1
+        if isinstance(new_product, Product):
+            self.__products.append(new_product)
+            Category.product_count += 1
+        else:
+            raise TypeError
 
     # Генераторное выражение sum(prod.quantity for ..) —
     # - способ обойти все продукты и сложить их количества
@@ -64,3 +67,4 @@ class Category:
 #
 #     print(ddd.product_count)  # счётчики
 #     print(ddd.category_count)
+#     print(issubclass(Category, Product))
