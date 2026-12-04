@@ -1,7 +1,9 @@
 import pytest
 
 from ecommerce.category import Category
+from ecommerce.lawn_grass import LawnGrass
 from ecommerce.product import Product
+from ecommerce.smartphone import Smartphone
 
 product1 = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5)
 product2 = Product("Iphone 15", "512GB, Gray space", 210000.0, 8)
@@ -64,3 +66,13 @@ def test_category_str(category_fxt):
 def test_products_getter_uses_product_str(category_fxt):
     lines = category_fxt.products.strip().split("\n")
     assert lines[0] == "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт."
+
+
+def test_isinstance_class_to_add():
+    """Тест проверки логики сложения классов в __add__ методе в род.классе Product"""
+    ddd = Smartphone("Sony", "old school", 200, 18, 69.0, "Walkmann", 2, "gold")
+    ttt = Smartphone("Nokia", "old school", 100, 50, 58.6, "3310", 512, "red")
+    fff = LawnGrass("Grow", "Natural", 33, 15, "Canada", "30", "Green")
+    assert ddd + ttt == 8600
+    with pytest.raises(TypeError):
+        fff + ddd
