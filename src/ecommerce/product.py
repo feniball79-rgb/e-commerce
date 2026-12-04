@@ -38,10 +38,13 @@ class Product:
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
     def __add__(self, other: "Product") -> float | Any:
-        sum_price = self.price * self.quantity
-        sum_quant = other.price * other.quantity
-        res = sum_price + sum_quant
-        return res
+        if type(other) is type(self):
+            sum_price = self.price * self.quantity
+            sum_quant = other.price * other.quantity
+            res = sum_price + sum_quant
+            return res
+        else:
+            raise TypeError
 
 
 # if __name__ == "__main__":
@@ -51,25 +54,25 @@ class Product:
 #
 #     fff = Product.new_product(aaa)
 #     ooo = Product.new_product(bbb)
-#
-#     print()
-#     print(fff.name)
-#     print(fff.description)
-#     print(fff.price)
-#     print(fff.quantity)
-#     print()
-#     print(fff)
-#     print(ooo)
-#     print()
-#     print(fff + ooo)
-#
-#     ## ********************************************************
-#
-#     # проверка @price.setter
-#     print()
-#     fff.price = 55.83
-#     print(fff.price)
-#     fff.quantity = 8
-#     print(fff.quantity)
-#
-#     # *********************************************
+
+# print()
+# print(fff.name)
+# print(fff.description)
+# print(fff.price)
+# print(fff.quantity)
+# print()
+# print(fff)
+# print(ooo)
+# print()
+# print(fff + ooo)
+
+## ********************************************************
+
+# # проверка @price.setter
+# print()
+# fff.price = 55.83
+# print(fff.price)
+# fff.quantity = 8
+# print(fff.quantity)
+
+## *********************************************
