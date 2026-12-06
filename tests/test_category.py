@@ -39,6 +39,7 @@ def test_category_init(category_fxt):
 def test_price_setter(capsys):
     """capsys — штатная фикстура pytest для перехвата print-вывода:"""
     p = Product("TV", "телевизор", 50000.0, 2)
+    capsys.readouterr()  # сбрасываем вывод создания — строку миксина
     p.price = -100
     captured = capsys.readouterr()
     assert captured.out == "Цена не должна быть нулевая или отрицательная\n"
