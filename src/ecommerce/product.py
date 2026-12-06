@@ -1,18 +1,20 @@
 from typing import Any
 
+from ecommerce.base_product import BaseProduct
+from ecommerce.log_mixin import LogMixin
 
-class Product:
+
+class Product(BaseProduct, LogMixin):
+
     def __init__(
-        self,
-        name: str | None = None,
-        description: str | None = None,
-        price: float = 0.0,
-        quantity: int = 0,
+        self, name: str | None = None, description: str | None = None, price: float = 0.0, quantity: int = 0
     ) -> None:
+
         self.name = name
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
 
     @classmethod
     def new_product(cls, product_data: dict[str, Any]) -> "Product":
