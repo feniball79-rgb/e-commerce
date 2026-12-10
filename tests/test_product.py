@@ -9,11 +9,6 @@ def product_fixt():
 
 
 @pytest.fixture
-def product_fixt_2():
-    return Product()
-
-
-@pytest.fixture
 def product_fixt_3():
     return Product("otto", "desk", 10999.99, 47)
 
@@ -26,12 +21,11 @@ def test_prod_init(product_fixt):
     assert product_fixt.quantity == 5
 
 
-def test_empty_data(product_fixt_2):
-    """Проверка с пустыми значениями в параметрах вызова класса"""
-    assert product_fixt_2.name is None
-    assert product_fixt_2.description is None
-    assert product_fixt_2.price == 0.0
-    assert product_fixt_2.quantity == 0
+def test_empty_data():
+    """Проверка создания товара с нулевым количеством"""
+    with pytest.raises(ValueError) as exc_info:
+        Product()
+    assert str(exc_info.value) == "Товар с нулевым количеством не может быть добавлен"
 
 
 def test_new_product(product_fixt_3):

@@ -9,7 +9,8 @@ class Product(BaseProduct, LogMixin):
     def __init__(
         self, name: str | None = None, description: str | None = None, price: float = 0.0, quantity: int = 0
     ) -> None:
-
+        if quantity <= 0:
+            raise ValueError("Товар с нулевым количеством не может быть добавлен")
         self.name = name
         self.description = description
         self.__price = price
@@ -56,6 +57,10 @@ class Product(BaseProduct, LogMixin):
 #
 #     fff = Product.new_product(aaa)
 #     ooo = Product.new_product(bbb)
+#
+#     # проверка работы исключения при quantity = 0
+#     eee = Product("baltika", "beer",  0,  0)
+#     print(eee)
 
 # print()
 # print(fff.name)
