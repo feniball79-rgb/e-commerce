@@ -35,18 +35,38 @@ class Category:
         total_quantity = sum(prod.quantity for prod in self.__products)
         return f"{self.name}, количество продуктов: {total_quantity} шт."
 
+    def middle_price(self) -> float:
+        try:
+            return sum(prod.price for prod in self.__products) / len(self.__products)
+        except ZeroDivisionError:
+            return 0
+
 
 # if __name__ == "__main__":
+#     print()
 #
 #     # проверка совместной работы классов Product и Category
-#     prd = Product("Cubic-Rubik", "brain-braker", 10.23, 5)
-#     ddd = Category("Toys", "games", [prd])
-#     print(ddd.products)
+#     prd = Product("Cubic-Rubik", "brain-braker", 10.00, 25)
+#     prd2 = Product("Snake", "brain-braker", 20.00, 60)
+#     toys_category = Category("Toys", "games", [prd, prd2])
+#     # print(f"Это категория: {toys_category.name}")
 #
-#     # вторая проверка совместной работы классов Product и Category
-#     prd2 = Product("Ball", "football", 30.55, 5)
-#     ddd2 = Category("Sport", "team games", [prd2])
-#     print(ddd2.products)
+#     print()
+#
+#     # prd3 = Product("Ball", "football", 30.00, 15)
+#     # prd4 = Product("Cask", "football", 50.00, 20)
+#     # sport_category = Category("Sport", "team games", [prd3, prd4])
+#     # print(f"Это категория: {sport_category.name}")
+#
+#     print()
+#
+#     print(toys_category.middle_price())
+#     # print(sport_category.middle_price())
+#
+#     # empty_category = Category()
+#     # print(empty_category)
+
+
 #
 #     print(ddd2.product_count)  # счётчик 1
 #     print(ddd2.category_count)  # счётчик 2
