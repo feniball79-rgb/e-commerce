@@ -9,6 +9,9 @@ product1 = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200M
 product2 = Product("Iphone 15", "512GB, Gray space", 210000.0, 8)
 product3 = Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14)
 
+prd = Product("Cubic-Rubik", "brain-braker", 10.00, 25)
+prd2 = Product("Snake", "brain-braker", 20.00, 60)
+
 
 @pytest.fixture
 def category_fxt():
@@ -20,6 +23,11 @@ def category_fxt():
     )
     category.counters_before = counters_before
     return category
+
+
+@pytest.fixture
+def category_fxt_2():
+    return Category("Toys", "games", [prd, prd2])
 
 
 def test_category_init(category_fxt):
@@ -77,3 +85,14 @@ def test_isinstance_class_to_add():
     assert ddd + ttt == 8600
     with pytest.raises(TypeError):
         fff + ddd
+
+
+def test_middle_price(category_fxt_2):
+    """Проверка функции вычисления средней цены в категории товара"""
+    assert category_fxt_2.middle_price() == 15.0
+
+
+def test_middle_price_empty():
+    """Пустая категория возвращает 0"""
+    empty_category = Category("Пустая", "нет товаров", [])
+    assert empty_category.middle_price() == 0
